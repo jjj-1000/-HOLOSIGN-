@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary palette: Deep Blue / Purple theme -->
+    <color name="primary">#0f1b4c</color>
+    <color name="primary_dark">#0A0A3A</color>
+    <color name="primary_light">#1a1a5e</color>
+
+    <!-- Secondary palette: Soft grey -->
+    <color name="secondary">#7C8DA5</color>
+    <color name="secondary_light">#B0BEC5</color>
+
+    <!-- Accent: Teal gradient highlight -->
+    <color name="accent">#00A896</color>
+    <color name="accent_light">#02C39A</color>
+    <color name="accent_dark">#028090</color>
+
+    <!-- Backgrounds: Light neutral -->
+    <color name="bg_primary">#F5F7FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_input">#EEF1F6</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1A1D26</color>
+    <color name="text_secondary">#5A6275</color>
+    <color name="text_hint">#9EA5B5</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status -->
+    <color name="success">#2ECC71</color>
+    <color name="error">#E74C3C</color>
+    <color name="warning">#F39C12</color>
+
+    <!-- Card & Surfaces -->
+    <color name="card_shadow">#1A0D3B66</color>
+    <color name="divider">#E8ECF0</color>
+
+    <!-- Bottom Nav -->
+    <color name="nav_active">@color/purple_accent</color>
+    <color name="nav_inactive">#9EA5B5</color>
+
+    <!-- Gradient colors -->
+    <color name="gradient_start_blue">#0D3B66</color>
+    <color name="gradient_end_teal">#00A896</color>
+
+    <!-- Legacy (keep for backward compat) -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="colorPrimary">#0D3B66</color>
+    <color name="colorPrimaryDark">#0A2D4E</color>
+    <color name="colorAccent">#00A896</color>
+    <color name="gradient_start">#0D3B66</color>
+    <color name="glass_white">#33FFFFFF</color>
+    <color name="glass_white_dark">#4D000000</color>
+    <color name="glass_border">#66FFFFFF</color>
+
+    <!-- Welcome/Login gradient palette -->
+    <color name="welcome_gradient_start">#0f1b4c</color>
+    <color name="welcome_gradient_mid">#1a1a5e</color>
+    <color name="welcome_gradient_end">#8e44ad</color>
+    <color name="purple_accent">#a78bfa</color>
+    <color name="purple_accent_light">#c4b5fd</color>
+    <color name="btn_gradient_start">#667eea</color>
+    <color name="btn_gradient_end">#764ba2</color>
+    <color name="glass_input_bg">#1AFFFFFF</color>
+    <color name="glass_input_border">#33FFFFFF</color>
+    <color name="text_white_70">#B3FFFFFF</color>
+    <color name="text_white_45">#73FFFFFF</color>
+</resources>

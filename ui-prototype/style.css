@@ -1,0 +1,745 @@
+/* =============================================================
+   holoSign — Login UI Prototype Stylesheet
+   Deep Blue → Purple → Violet gradient theme
+   ============================================================= */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --deep-blue: #0f1b4c;
+  --mid-blue: #1a2980;
+  --purple: #5b2c8e;
+  --violet: #8e44ad;
+  --light-violet: #c39bd3;
+  --soft-lavender: #dcd6f7;
+  --white: #ffffff;
+  --off-white: #f0eef6;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-bg-strong: rgba(255, 255, 255, 0.12);
+  --input-bg: rgba(255, 255, 255, 0.1);
+  --input-border: rgba(255, 255, 255, 0.2);
+  --input-focus: rgba(167, 139, 250, 0.5);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.45);
+  --gradient-btn: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-btn-hover: linear-gradient(135deg, #7c93f5 0%, #8b5fbf 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 30px rgba(102, 126, 234, 0.4);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #0a0e27 0%, #1a1040 40%, #2d1b69 70%, #4a2c8a 100%);
+  overflow: hidden;
+}
+
+/* ---------- Phone Frame ---------- */
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  border-radius: 48px;
+  background: linear-gradient(180deg, var(--deep-blue) 0%, #1a1a5e 30%, var(--purple) 70%, var(--violet) 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.1),
+    0 25px 80px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(102, 126, 234, 0.15);
+}
+
+.screen-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Screen Base ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 28px 40px;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+}
+
+.screen.slide-left {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* ---------- Background Elements ---------- */
+.bg-elements {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Curved Wave Shapes */
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 200px;
+  border-radius: 45%;
+  opacity: 0.06;
+}
+
+.wave-1 {
+  top: -80px;
+  left: -50%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  animation: waveFloat 8s ease-in-out infinite;
+}
+
+.wave-2 {
+  top: 20px;
+  left: -60%;
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  animation: waveFloat 10s ease-in-out infinite reverse;
+}
+
+.wave-3 {
+  bottom: -60px;
+  left: -40%;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+  animation: waveFloat 12s ease-in-out infinite;
+}
+
+/* Speech Wave Indicators */
+.speech-wave {
+  position: absolute;
+  width: 4px;
+  border-radius: 4px;
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.sw-1 {
+  right: 35px;
+  top: 180px;
+  height: 28px;
+  animation: speechPulse 1.5s ease-in-out infinite;
+}
+
+.sw-2 {
+  right: 45px;
+  top: 174px;
+  height: 40px;
+  animation: speechPulse 1.5s ease-in-out infinite 0.2s;
+}
+
+.sw-3 {
+  right: 55px;
+  top: 178px;
+  height: 32px;
+  animation: speechPulse 1.5s ease-in-out infinite 0.4s;
+}
+
+/* Floating Hands & Communication Symbols */
+.floating-hand,
+.comm-symbol {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.12;
+  animation: floatElement 6s ease-in-out infinite;
+}
+
+.hand-1 {
+  top: 120px;
+  left: 30px;
+  animation-delay: 0s;
+}
+
+.hand-2 {
+  bottom: 200px;
+  right: 25px;
+  animation-delay: 2s;
+  font-size: 20px;
+}
+
+.hand-3 {
+  top: 100px;
+  right: 40px;
+  animation-delay: 1s;
+}
+
+.cs-1 {
+  top: 250px;
+  right: 40px;
+  animation-delay: 1s;
+  font-size: 18px;
+}
+
+.cs-2 {
+  bottom: 300px;
+  left: 35px;
+  animation-delay: 3s;
+  font-size: 20px;
+}
+
+.cs-3 {
+  bottom: 250px;
+  left: 30px;
+  animation-delay: 2s;
+  font-size: 18px;
+}
+
+/* ---------- Welcome Screen ---------- */
+.welcome-logo {
+  position: relative;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  z-index: 1;
+}
+
+.logo-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.logo-icon {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-icon svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 20px rgba(167, 139, 250, 0.4));
+}
+
+.welcome-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  z-index: 1;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcome-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.6;
+  margin-bottom: 50px;
+  z-index: 1;
+}
+
+/* ---------- Buttons ---------- */
+.welcome-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 300px;
+  z-index: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--gradient-btn);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background: var(--gradient-btn-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.btn-glow:hover::after {
+  opacity: 1;
+}
+
+.btn-outline {
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  border: 1.5px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+  background: var(--glass-bg-strong);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-full {
+  width: 100%;
+  max-width: 100%;
+}
+
+.btn-arrow {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Social Login ---------- */
+.social-login {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 1;
+}
+
+.social-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 16px;
+}
+
+.social-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--text-secondary);
+}
+
+.social-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.social-btn:hover {
+  background: var(--glass-bg-strong);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Back Button ---------- */
+.back-btn {
+  position: absolute;
+  top: 56px;
+  left: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all var(--transition);
+  z-index: 10;
+}
+
+.back-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.back-btn:hover {
+  background: var(--glass-bg-strong);
+  transform: translateX(-3px);
+}
+
+/* ---------- Form Styles ---------- */
+.form-header {
+  margin-top: 50px;
+  margin-bottom: 36px;
+  text-align: center;
+  z-index: 1;
+}
+
+.form-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 1;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color var(--transition);
+  z-index: 2;
+}
+
+.input-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 16px 16px 48px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  transition: all var(--transition);
+  outline: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.input-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-group input:focus {
+  border-color: var(--input-focus);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+}
+
+.input-group input:focus + .input-icon,
+.input-group input:focus ~ .input-icon {
+  color: #a78bfa;
+}
+
+.input-group:has(input:focus) .input-icon {
+  color: #a78bfa;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition);
+  z-index: 2;
+}
+
+.toggle-password svg {
+  width: 100%;
+  height: 100%;
+}
+
+.toggle-password:hover {
+  color: var(--text-secondary);
+}
+
+.forgot-link {
+  align-self: flex-end;
+  font-size: 13px;
+  color: #a78bfa;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+  margin-top: -4px;
+}
+
+.forgot-link:hover {
+  color: #c4b5fd;
+}
+
+/* ---------- Switch Text ---------- */
+.switch-text {
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  z-index: 1;
+}
+
+.switch-text a {
+  color: #a78bfa;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.switch-text a:hover {
+  color: #c4b5fd;
+}
+
+/* ---------- Signup Form Adjustments ---------- */
+.signup-form {
+  gap: 14px;
+}
+
+.signup-screen .form-header {
+  margin-bottom: 28px;
+}
+
+.signup-screen .switch-text {
+  margin-top: 20px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes waveFloat {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(30px) rotate(3deg); }
+}
+
+@keyframes speechPulse {
+  0%, 100% {
+    transform: scaleY(0.4);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.35;
+  }
+}
+
+@keyframes floatElement {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateY(-15px) rotate(8deg);
+    opacity: 0.18;
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Entry animation for active screens */
+.screen.active .welcome-logo {
+  animation: fadeSlideUp 0.6s ease forwards;
+  animation-delay: 0.1s;
+}
+
+.screen.active .welcome-title {
+  animation: fadeSlideUp 0.6s ease forwards;
+  animation-delay: 0.2s;
+}
+
+.screen.active .welcome-subtitle {
+  animation: fadeSlideUp 0.6s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.screen.active .welcome-buttons {
+  animation: fadeSlideUp 0.6s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.screen.active .social-login {
+  animation: fadeSlideUp 0.6s ease forwards;
+  animation-delay: 0.5s;
+}
+
+.screen.active .form-header {
+  animation: fadeSlideUp 0.5s ease forwards;
+  animation-delay: 0.15s;
+}
+
+.screen.active .auth-form {
+  animation: fadeSlideUp 0.5s ease forwards;
+  animation-delay: 0.25s;
+}
+
+.screen.active .switch-text {
+  animation: fadeSlideUp 0.5s ease forwards;
+  animation-delay: 0.35s;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Ripple Effect ---------- */
+.btn .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: rippleEffect 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ---------- Focus States (Accessibility) ---------- */
+.btn:focus-visible,
+.social-btn:focus-visible,
+.back-btn:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+input:focus-visible {
+  outline: none;
+}
+
+/* ---------- Success Animation ---------- */
+.btn.success {
+  background: linear-gradient(135deg, #34d399, #10b981) !important;
+  transform: scale(0.98);
+}
+
+/* ---------- Responsive (desktop preview) ---------- */
+@media (max-width: 420px) {
+  .phone-frame {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+}

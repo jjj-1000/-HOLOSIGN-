@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Holosign</string>
+    <string name="unknown_user">Unknown User</string>
+    <string name="holosign_user">HoloSign User</string>
+    <string name="no_phone_number">No phone number</string>
+    <string name="unknown">Unknown</string>
+    <string name="participant">Participant</string>
+    <string name="user_info_error">User info error</string>
+</resources>

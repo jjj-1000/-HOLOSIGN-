@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "80033084389",
+    "firebase_url": "https://holosign1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "holosign1",
+    "storage_bucket": "holosign1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80033084389:android:f3a0667755b6f62d50750c",
+        "android_client_info": {
+          "package_name": "com.holosign"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA0QCpCnc5IPmb8qISUeIEDHXqHQLi9uQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
